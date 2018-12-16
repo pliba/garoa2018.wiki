@@ -25,3 +25,10 @@ SubPascal também suporta funções recursivas. Eis uma `mdc` recursiva, usando 
       (if (= n 0) m (mdc n (mod m n))))
 (mdc 6 15)
 ```
+
+## Sintaxe de SubPascal
+
+### `(fn a b c …)`
+
+Aplicação de função: os argumentos `a`, `b`, `c` etc. são avaliados, e a função `fn` é aplicada a eles. Note que os operadores aritméticos em SubPascal são apenas funções. Por exemplo, a expressão `(* 2 3)` tem valor `6`. 
+
