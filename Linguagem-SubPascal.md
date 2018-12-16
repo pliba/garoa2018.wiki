@@ -24,29 +24,30 @@ SubPascal também suporta funções recursivas. Eis uma `mdc` recursiva, usando 
 (define mdc (m n)
       (if (= n 0) m (mdc n (mod m n))))
 (mdc 6 15)
+3
 ```
 
 ## Sintaxe de SubPascal
 
-### `(fn e₁ e₂ e₃ …)`
+### `(f e₁ e₂ e₃ …)`
 
-**Aplicação de função**: as expressões `e₁`, `e₂`, `e₃` etc. são avaliadas, e a função `fn` é aplicada a elas. Note que os operadores aritméticos em SubPascal são apenas funções. Por exemplo, a expressão `(* 2 3)` computa o valor `6`.
+**Aplicação de função**: as expressões `e₁`, `e₂`, `e₃` etc. são avaliadas, e a função `f` é aplicada a elas. Note que os operadores aritméticos em SubPascal são funções com nomes como `+`, `/`, `=`, `>`. Por exemplo, `(* 2 3)` devolve o valor `6`.
 
 ### `(set x e)`
 
-**Atribuição a variável**: a expressão `e` é avaliada e seu valor é atribuido a variável `x`. Note que `x` não é avaliado, é apenas o símbolo que dará nome à variável.
+**Atribuição a variável**: a expressão `e` é avaliada e seu valor é atribuido a variável `x`. Note que `x` não é uma expresão a ser avaliada — é apenas o símbolo que dará nome à variável.
 
 O valor da expressão `set` completa é o valor atribuído a `x`.
 
 ### `(if e₁ e₂ e₃)`
 
-**Condicional**: a expressão `e₁` é avaliada, e será considerada "falsa" se for igual a 0, ou "verdadeira" em qualquer outro caso. Se `e₁` for verdadeira, `e₂` será avaliada; caso contrário, `e₃` será avaliada. Note que, diferente da *aplicação de funcão*, o comando `if` apenas avalia 2 de seus 3 argumentos. Em muitos casos de uso, as expressões `e₂` e `e₃` serão construídas com `begin` (ver abaixo).
+**Condicional**: a expressão `e₁` é avaliada, e será considerada "falsa" se for igual a 0, ou "verdadeira" em qualquer outro caso. Se `e₁` é verdadeira, `e₂` será avaliada; caso contrário, `e₃` será avaliada. Note que, diferente da *aplicação de funcão*, o comando `if` apenas avalia 2 de seus 3 argumentos. Em muitos casos de uso, as expressões `e₂` e `e₃` serão construídas com `begin` (ver abaixo).
 
-O valor da expressão `if` completa é o valor da expressão que foi avaliada (`e₂` ou `e₃`).
+O valor da expressão `if` completa é o valor da expressão foi avaliada após `e₁`: `e₂` ou `e₃`.
 
 ### `(while e₁ e₂)`
 
-**Laço**: a expressão `e₁` é avaliada, e se for diferente de 0, `e₂` será avaliada. O processo se repete, avaliando `e₁` e `e₂` enquanto `e₁` for diferente de 0. Quando `e₁` resultar 0, o laço se encerra. Na maioria dos casos de uso, a expressão `e₂` será uma expressão `begin` (ver a seguir).
+**Laço**: a expressão `e₁` é avaliada. Se `e₁` for "verdadeira" (diferente de 0), `e₂` será avaliada. O processo se repete, avaliando `e₁` e `e₂` enquanto `e₁` for "verdadeira". Quando `e₁` resultar 0, o laço se encerra sem que `e₂` seja avaliada. Na maioria dos casos de uso, a expressão `e₂` será uma expressão `begin` (ver a seguir).
 
 O valor da expressão `while` completa é sempre 0.
 
