@@ -28,7 +28,22 @@ SubPascal também suporta funções recursivas. Eis uma `mdc` recursiva, usando 
 
 ## Sintaxe de SubPascal
 
-### `(fn a b c …)`
+### `(fn e₁ e₂ e₃ …)`
 
-Aplicação de função: os argumentos `a`, `b`, `c` etc. são avaliados, e a função `fn` é aplicada a eles. Note que os operadores aritméticos em SubPascal são apenas funções. Por exemplo, a expressão `(* 2 3)` tem valor `6`. 
+**Aplicação de função**: as expressões `e₁`, `e₂`, `e₃` etc. são avaliadas, e a função `fn` é aplicada a elas. Note que os operadores aritméticos em SubPascal são apenas funções. Por exemplo, a expressão `(* 2 3)` computa o valor `6`.
+
+### `(set x e)`
+
+**Atribuição a variável**: a expressão `e` é avaliada e seu valor é atribuido a variável `x`. Note que `x` não é avaliado, é apenas o símbolo que dará nome à variável. O valor da expressão `set` completa é o valor atribuído a `x`.
+
+### `(if e₁ e₂ e₃)`
+
+**Condicional**: a expressão `e₁` é avaliada, e será considerada "falsa" se for igual a 0, ou "verdadeira" em qualquer outro caso. Se `e₁` for verdadeira, `e₂` será avaliada e este será o valor da expressão `if` completa; caso contráriom, `e₃` será avaliada e será o valor da expressão `if`. Note que, diferente da *aplicação de funcão*, o comando `if` apenas avalia 2 de seus 3 argumentos. 
+
+
+
+
+
+
+ 
 
