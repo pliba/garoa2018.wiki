@@ -1,6 +1,6 @@
 A linguagem do capítulo 1 de Samuel Kamin, _Programming Languages: an Interpreter Based Approach_ (PLIBA) é Turing-completa e inspirada em Pascal, mas implementa apenas uma pequena parte da funcionalidade de Pascal. O único tipo de dado suportado são números inteiros. Kamin denomina a linguagem "chapter 1 language". Aqui vamos chamá-la de **SubPascal**.
 
-Como ocorre com todas as linguagens em PLIBA, a sintaxe de SubPascal construída com _s-expressions_. Eis um exemplo de programa que computa o Máximo Divisor Comum iterativamente:
+Como ocorre com todas as linguagens em PLIBA, a sintaxe de SubPascal é construída com _s-expressions_. Eis um exemplo de programa que computa o Máximo Divisor Comum iterativamente:
 
 ```
 (define <> (x y) (if (= x y) 0 1))
