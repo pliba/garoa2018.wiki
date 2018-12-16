@@ -42,7 +42,7 @@ SubPascal também suporta funções recursivas. Eis uma `mdc` recursiva, usando 
 
 ### `(while e₁ e₂)`
 
-**Laço**: a expressão `e₁` é avaliada, e se for diferente de 0, `e₂` será avaliada. O processo se repete, avaliando `e₁` e `e₂` enquanto `e₁` resultar diferente de 0. Quando `e₁` resultar 0, o laço se encerra e o valor da expressão `while` completa é 0. Na maioria dos casos de uso, a expressão `e₂` será uma expressão `begin` (ver a seguir).
+**Laço**: a expressão `e₁` é avaliada, e se for diferente de 0, `e₂` será avaliada. O processo se repete, avaliando `e₁` e `e₂` enquanto `e₁` for diferente de 0. Quando `e₁` resultar 0, o laço se encerra e o valor da expressão `while` completa é 0. Na maioria dos casos de uso, a expressão `e₂` será uma expressão `begin` (ver a seguir).
 
 ### `(begin e₁ e₂ e₃ …)`
 
