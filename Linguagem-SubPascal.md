@@ -14,14 +14,14 @@ Como ocorre com todas as linguagens em PLIBA, a sintaxe de SubPascal construída
                     (set n r)
                     (set r (mod m n))))
           n))
-(mcd 6 15)
+(mdc 6 15)
 3
 ```
 
-SubPascal também suporta funções recursivas. Eis uma `mdc` recursiva:
+SubPascal também suporta funções recursivas. Eis uma `mdc` recursiva, usando a função `mod` definida acima:
 
 ```
-(define gcd (m n)
-      (if (= n 0) m (gcd n (mod m n))))
-(gcd 6 15)
+(define mdc (m n)
+      (if (= n 0) m (mdc n (mod m n))))
+(mdc 6 15)
 ```
