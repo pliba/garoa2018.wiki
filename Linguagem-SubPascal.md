@@ -34,19 +34,27 @@ SubPascal também suporta funções recursivas. Eis uma `mdc` recursiva, usando 
 
 ### `(set x e)`
 
-**Atribuição a variável**: a expressão `e` é avaliada e seu valor é atribuido a variável `x`. Note que `x` não é avaliado, é apenas o símbolo que dará nome à variável. O valor da expressão `set` completa é o valor atribuído a `x`.
+**Atribuição a variável**: a expressão `e` é avaliada e seu valor é atribuido a variável `x`. Note que `x` não é avaliado, é apenas o símbolo que dará nome à variável.
+
+O valor da expressão `set` completa é o valor atribuído a `x`.
 
 ### `(if e₁ e₂ e₃)`
 
-**Condicional**: a expressão `e₁` é avaliada, e será considerada "falsa" se for igual a 0, ou "verdadeira" em qualquer outro caso. Se `e₁` for verdadeira, `e₂` será avaliada e este será o valor da expressão `if` completa; caso contráriom, `e₃` será avaliada e será o valor da expressão `if`. Note que, diferente da *aplicação de funcão*, o comando `if` apenas avalia 2 de seus 3 argumentos. Em muitos casos de uso, as expressões `e₂` e `e₃` serão construídas com `begin` (ver abaixo).
+**Condicional**: a expressão `e₁` é avaliada, e será considerada "falsa" se for igual a 0, ou "verdadeira" em qualquer outro caso. Se `e₁` for verdadeira, `e₂` será avaliada; caso contrário, `e₃` será avaliada. Note que, diferente da *aplicação de funcão*, o comando `if` apenas avalia 2 de seus 3 argumentos. Em muitos casos de uso, as expressões `e₂` e `e₃` serão construídas com `begin` (ver abaixo).
+
+O valor da expressão `if` completa é o valor da expressão que foi avaliada (`e₂` ou `e₃`).
 
 ### `(while e₁ e₂)`
 
-**Laço**: a expressão `e₁` é avaliada, e se for diferente de 0, `e₂` será avaliada. O processo se repete, avaliando `e₁` e `e₂` enquanto `e₁` for diferente de 0. Quando `e₁` resultar 0, o laço se encerra e o valor da expressão `while` completa é 0. Na maioria dos casos de uso, a expressão `e₂` será uma expressão `begin` (ver a seguir).
+**Laço**: a expressão `e₁` é avaliada, e se for diferente de 0, `e₂` será avaliada. O processo se repete, avaliando `e₁` e `e₂` enquanto `e₁` for diferente de 0. Quando `e₁` resultar 0, o laço se encerra. Na maioria dos casos de uso, a expressão `e₂` será uma expressão `begin` (ver a seguir).
+
+O valor da expressão `while` completa é sempre 0.
 
 ### `(begin e₁ e₂ e₃ …)`
 
-**Sequência de expressões**: avaliar as expressões `e₁`, `e₂`, `e₃` etc. uma depois da outra. O valor da expressão `begin` completa é o valor da última expressão avaliada. Por isso a última linha do comando `begin` no exemplo `mdc` iterativo acima é a expressão `n`.
+**Sequência de expressões**: avaliar as expressões `e₁`, `e₂`, `e₃` etc. uma depois da outra.
+
+O valor da expressão `begin` completa é o valor da última expressão avaliada. Por isso a última linha do comando `begin` no exemplo `mdc` iterativo acima é a expressão `n`.
 
  
 
