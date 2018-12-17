@@ -31,7 +31,9 @@ SubPascal também suporta funções recursivas. Eis uma `mdc` recursiva, usando 
 
 ### `(f e₁ e₂ e₃ …)`
 
-**Aplicação de função**: as expressões `e₁`, `e₂`, `e₃` etc. são avaliadas, e a função `f` é aplicada a elas. Note que os operadores aritméticos em SubPascal são funções com nomes como `+`, `/`, `=`, `>`. Por exemplo, `(* 2 3)` devolve o valor 6, e o valor de `(> 3 5)` é 0 (falso), porque 3 não é maior que 5.
+**Aplicação de função**: as expressões `e₁`, `e₂`, `e₃` etc. são avaliadas, e a função `f` é aplicada a elas. Note que os operadores aritméticos em SubPascal são funções com nomes como `+`, `/`, `=`, `>`.
+
+Por exemplo, `(* 2 3)` devolve o valor 6, e o valor de `(> 3 5)` é 0 (falso), porque 3 não é maior que 5.
 
 ### `(set x e)`
 
