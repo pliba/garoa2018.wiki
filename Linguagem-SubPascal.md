@@ -35,17 +35,17 @@ SubPascal também suporta funções recursivas. Eis uma `mdc` recursiva, usando 
 
 Por exemplo, `(* 2 3)` devolve o valor 6, e o valor de `(> 3 5)` é 0 (falso), porque 3 não é maior que 5.
 
-### `(set x e)`
-
-**Atribuição a variável**: a expressão `e` é avaliada e seu valor é atribuido a variável `x`. Note que `x` não é uma expresão a ser avaliada — é apenas o símbolo que dará nome à variável.
-
-O valor da expressão `set` completa é o valor atribuído a `x`.
-
 ### `(if e₁ e₂ e₃)`
 
 **Condicional**: a expressão `e₁` é avaliada, e será considerada "falsa" se for igual a 0, ou "verdadeira" em qualquer outro caso. Se `e₁` é verdadeira, `e₂` será avaliada; caso contrário, `e₃` será avaliada. Note que, diferente da *aplicação de funcão*, o comando `if` apenas avalia 2 de seus 3 argumentos. Em muitos casos de uso, as expressões `e₂` e `e₃` serão construídas com `begin` (ver abaixo).
 
 O valor da expressão `if` completa é o valor da expressão foi avaliada após `e₁`: `e₂` ou `e₃`.
+
+### `(set x e)`
+
+**Atribuição a variável**: a expressão `e` é avaliada e seu valor é atribuido a variável `x`. Note que `x` não é uma expresão a ser avaliada — é apenas o símbolo que dará nome à variável.
+
+O valor da expressão `set` completa é o valor atribuído a `x`.
 
 ### `(while e₁ e₂)`
 
@@ -59,5 +59,4 @@ O valor da expressão `while` completa é sempre 0.
 
 O valor da expressão `begin` completa é o valor da última expressão avaliada. Por isso a última linha do comando `begin` no exemplo `mdc` iterativo acima é a expressão `n`.
 
- 
 
