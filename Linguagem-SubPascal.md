@@ -64,7 +64,7 @@ O valor da expressão `begin` completa é o valor da última expressão avaliada
 **Definição de função**: definir uma função com nome `f` que aceitará os argumentos `a₁`, `a₂` etc. Os símbolos `f`, `a₁`, `a₂` etc. são apenas nomes, e não serão avaliados. A expressão `e` será avaliada somente quando `f` for invocada. Exemplo de uso, definindo uma função recursiva para computar fatoriais:
 
 ```lisp
-> (define ! (n) (if (< n 1) 1 (* n (! (- n 1)))))
+> (define ! (n) (if (< n 2) 1 (* n (! (- n 1)))))
 !
 > (! 5)
 120
