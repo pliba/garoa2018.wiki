@@ -59,4 +59,21 @@ O valor da expressão `while` completa é sempre 0.
 
 O valor da expressão `begin` completa é o valor da última expressão avaliada. Por isso a última linha do comando `begin` no exemplo `mdc` iterativo acima é a expressão `n`.
 
+### `(define f (a₁ a₂ …) e)`
 
+**Definição de função**: definir uma função com nome `f` que aceitará os argumentos `a₁`, `a₂` etc. Os símbolos `f`, `a₁`, `a₂` etc. são apenas nomes, e não serão avaliados. A expressão `e` será avaliada somente quando `f` for invocada. Exemplo de uso, definindo uma função recursiva para computar fatoriais:
+
+```lisp
+> (define ! (n) (if (< n 1) 1 (* n (! (- n 1)))))
+!
+> (! 5)
+120
+> (! 42)
+1405006117752879898543142606244511569936384000000000
+```
+
+O comando `define` devolve o nome da função definida — `!` no exemplo acima.
+
+Em PLIBA, o comando `define` é tratado diretamente pelo REPL (o interpretador interativo), e não pela função `eval`. Isso significa que há uma separação entre `define` e os demais comandos, e um `define` não pode ocorrer dentro de outro comando. Até porque, `define` devolve uma string como resultado (o nome da função), e SubPascal não lida com esse tipo de dado, apenas inteiros.
+
+Essa separação imita a estrutura de um programa em Pascal: dentro do bloco do programa principal não podem existir definições de funções.
